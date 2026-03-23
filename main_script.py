@@ -72,7 +72,10 @@ def clean_data(rows: Iterator[Dict[str,str]]) -> Iterator[Employee]:
             invalid += 1
             logger.warning(f"Skipping invalid row - {row}")
     
-    logger.info(f"Valid rows: {valid}, Invalid rows: {invalid}")
+    logger.info(f"Total rows processed: {valid + invalid}")
+    logger.info(f"Valid rows: {valid}")
+    logger.info(f"Invalid rows: {invalid}")
+    logger.info(f"Success rate: {valid / (valid + invalid):.2f}")
 
 def filter_data(rows: Iterator[Employee]) -> Iterator[Employee]:
     for row in rows:
